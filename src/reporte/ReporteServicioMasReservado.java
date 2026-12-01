@@ -66,7 +66,6 @@ public class ReporteServicioMasReservado implements Reporte{
 
     private boolean cuentaComoVenta(Reserva reserva){
         TipoEstado tipo = reserva.getEstado().getTipo();
-        System.out.println(tipo + "|" + reserva.getFechaInicio());
         boolean confirmada = tipo != TipoEstado.solicitudPendiente&& tipo != TipoEstado.cancelada;
         LocalDate inicio = reserva.getFechaInicio();
         return confirmada && !inicio.isBefore(desde) && !inicio.isAfter(hasta);
