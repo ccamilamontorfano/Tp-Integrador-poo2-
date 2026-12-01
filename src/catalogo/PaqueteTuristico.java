@@ -28,7 +28,7 @@ public class PaqueteTuristico implements EntidadCatalogo {
     public float getPrecioBase() {
         float precioBase =0;
         for(EntidadCatalogo item : items){
-            precioBase+=item.getPrecioBase();
+            precioBase+=item.getPrecioFinal();
         }
         return  precioBase;
     }
@@ -64,5 +64,14 @@ public class PaqueteTuristico implements EntidadCatalogo {
 
     public boolean tieneCupo(LocalDate fechaInicio, LocalDate fechaFin, int cantPasajeros){
         return this.getItems().stream().allMatch(item -> item.tieneCupo(fechaInicio, fechaFin, cantPasajeros));
+    }
+
+    @Override
+    public boolean tieneCategoria(Categoria categoria) {
+        return items.stream().anyMatch(item -> item.tieneCategoria(categoria));
+    }
+
+    public List<ServicioIndividual> getServicios(){
+        return items.stream().flatMap(item -> item.getServicios().stream()).toList();
     }
 }

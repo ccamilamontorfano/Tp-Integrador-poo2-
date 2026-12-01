@@ -6,30 +6,25 @@ import java.time.LocalDate;
 
 public class PuntoDeEncuentro implements MetodoTraslado {
     private int cuposDeGuias = 10;
-    private LocalDate dia;
 
-    public PuntoDeEncuentro(LocalDate dia){
-        this.dia = dia;
-    }
+    public PuntoDeEncuentro(){}
 
     public float calcularCosto(Reserva reserva) {
         return 0;
     }
 
     public boolean hayCupo(){
-        return this.dia.isEqual(LocalDate.now())&& this.cuposDeGuias>0;
-    }
-
-    public void cambioDeDia() {
-        this.dia = this.dia.plusDays(1);
-        this.cuposDeGuias = 10;
-    }
-
-    public boolean hayDisponibilidad(){
-        return this.hayCupo();
+        return this.cuposDeGuias>0;
     }
 
     public void descontarGuia(){
-        this.cuposDeGuias--;
+        if(this.hayCupo()){
+            this.cuposDeGuias--;
+        }
+    }
+
+    @Override
+    public void reservarLugar(){
+        this.descontarGuia();
     }
 }

@@ -1,5 +1,7 @@
 package reserva;
 
+import notificacion.TipoEstado;
+
 public class Confirmada extends EstadoReserva {
 
     public Confirmada(){}
@@ -13,5 +15,10 @@ public class Confirmada extends EstadoReserva {
     public void cancelar(Reserva reserva){
         reserva.devolverCuposAItems();
         reserva.setEstado(new Cancelada());
+    }
+
+    @Override
+    public TipoEstado getTipo(){
+        return TipoEstado.confirmada;
     }
 }

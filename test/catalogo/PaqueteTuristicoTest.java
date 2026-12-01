@@ -18,6 +18,7 @@ public class PaqueteTuristicoTest {
     private LocalDate inicio;
     private LocalDate fin;
     private int cantidadPasajeros;
+    private Categoria categoria;
 
 
     // SETUP
@@ -32,6 +33,7 @@ public class PaqueteTuristicoTest {
         inicio = LocalDate.of(2026, 1, 5);
         fin = LocalDate.of(2026, 1, 10);
         cantidadPasajeros = 3;
+        categoria = new Categoria("Alojamiento");
     }
 
     @Test
@@ -44,8 +46,8 @@ public class PaqueteTuristicoTest {
 
     @Test
     public void precioBaseEsLaSumaDeLosPreciosDeLosItems() {
-        when(itemA.getPrecioBase()).thenReturn(10000f);
-        when(itemB.getPrecioBase()).thenReturn(5000f);
+        when(itemA.getPrecioFinal()).thenReturn(10000f);
+        when(itemB.getPrecioFinal()).thenReturn(5000f);
 
         assertEquals(15000f, unPaquete.getPrecioBase());
     }
@@ -65,8 +67,8 @@ public class PaqueteTuristicoTest {
 
     @Test
     public void precioFinalAplicaElDescuentoCorrespondiente() {
-        when(itemA.getPrecioBase()).thenReturn(10000f);
-        when(itemB.getPrecioBase()).thenReturn(5000f);
+        when(itemA.getPrecioFinal()).thenReturn(10000f);
+        when(itemB.getPrecioFinal()).thenReturn(5000f);
 
         assertEquals(12000f, unPaquete.getPrecioFinal());
     }
@@ -125,4 +127,58 @@ public class PaqueteTuristicoTest {
         // EXERCISE Y VERIFY
         assertFalse(unPaquete.tieneCupo(inicio, fin, cantidadPasajeros));
     }
+
+    @Test
+    public void elPrecioSeCalculaCorrectamenteEnUnPaqueteDentroDeOtroPaquete(){
+        // SETUP
+        List<EntidadCatalogo> pack = new ArrayList<>();
+        pack.add(new ServicioIndividual(("Noche de hotel central"),"hotel", categoria,15000f, "hotel", 10));
+        pack.add(new ServicioIndividual(("Excursion guiada"), "museo",categoria, 4000f, "excursion", 10));
+        pack.add(new ServicioIndividual(("traslado aeropuerto-hotel"), "traslado",categoria, 2000f, "traslado", 10));
+        PaqueteTuristico paqueteEscapada = new PaqueteTuristico("Paquete escapada","paquete", 10f,pack);
+        List<EntidadCatalogo> packDos = new ArrayList<>();
+        packDos.add(paqueteEscapada);
+        packDos.add(new ServicioIndividual(("Tour gastronomico"), "tour",categoria, 5000f, "tour", 10));
+        PaqueteTuristico kit = new PaqueteTuristico("kit gran tour","kit",20f,packDos);
+
+        //VERIFY
+        assertEquals(21000f,paqueteEscapada.getPrecioBase(),0.01f);
+        assertEquals(18900f,paqueteEscapada.getPrecioFinal(),0.01f);
+        assertEquals(23900f,kit.getPrecioBase(),0.01f);
+        assertEquals(19120f,kit.getPrecioFinal(),0.01f);
+    }
+
+    @Test
+    public void modificarLaListaOriginalNoAfectaAlPaquete(){
+        //EXERCISE
+        items.add(mock(EntidadCatalogo.class));
+
+        //VERIFY
+        assertEquals(3,unPaquete.getItems().size());
+    }
+
+    @Test
+    public void elPaqueteTieneUnaCategoriaSiAlgunoDeSusItemsLaTiene(){
+        Categoria alojamiento = new Categoria("alojamiento");
+        when(itemA.tieneCategoria(alojamiento)).thenReturn(true);
+        when(itemB.tieneCategoria(alojamiento)).thenReturn(false);
+
+        assertTrue(unPaquete.tieneCategoria(alojamiento));
+    }
+
+    @Test
+    public void elPaqueteNoTieneCategoriaSiNingunoDeSusItemsLaTiene(){
+        assertFalse(unPaquete.tieneCategoria(new Categoria("vuelo")));
+    }
+
+    @Test
+    public void losServiciosDeUnPaqueteSonLosDeTodosSusItems(){
+        ServicioIndividual servicioA = mock(ServicioIndividual.class);
+        ServicioIndividual servicioB = mock(ServicioIndividual.class);
+        when(itemA.getServicios()).thenReturn(List.of(servicioA));
+        when(itemB.getServicios()).thenReturn(List.of(servicioB));
+        assertEquals(List.of(servicioA,servicioB),unPaquete.getServicios());
+    }
+
+
 }

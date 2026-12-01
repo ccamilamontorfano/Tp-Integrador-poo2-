@@ -1,6 +1,7 @@
 package reserva;
 
 import catalogo.EntidadCatalogo;
+import notificacion.TipoEstado;
 
 public abstract class EstadoReserva {
 
@@ -31,5 +32,13 @@ public abstract class EstadoReserva {
     public void cancelar(Reserva reserva){
         throw new OperacionInvalidaExcepcion("No se puede cancelar la reserva");
     }
+
+    public abstract TipoEstado getTipo();
+
+    public String toString(){
+        return getTipo().name();
+    }
+
+
 }
 

@@ -72,7 +72,7 @@ public class ServicioIndividual implements EntidadCatalogo {
             return false;
         }
         for (AtributoDinamico atributo : atributos){
-            if(!atributo.validar()){
+            if(!atributo.esValido()){
                 return false;
             }
         }
@@ -121,5 +121,14 @@ public class ServicioIndividual implements EntidadCatalogo {
 
     public int capacidadSobrante(LocalDate dia){
         return capacidad - ocupado.getOrDefault(dia, 0);
+    }
+
+    @Override
+    public boolean tieneCategoria(Categoria categoria) {
+        return this.categoria.equals(categoria);
+    }
+
+    public List<ServicioIndividual> getServicios(){
+        return List.of(this);
     }
 }

@@ -1,6 +1,7 @@
 package catalogo;
 
 import java.time.LocalDate;
+import java.util.List;
 
 public interface EntidadCatalogo {
 
@@ -17,4 +18,8 @@ public interface EntidadCatalogo {
     public void devolverCupo(LocalDate fechaInicio, LocalDate fechaFin, int cantPasajeros);
 
     public boolean tieneCupo(LocalDate fechaInicio, LocalDate fechaFin, int cantPasajeros);
+
+    public boolean tieneCategoria(Categoria categoria);
+
+    public List<ServicioIndividual> getServicios();
 }

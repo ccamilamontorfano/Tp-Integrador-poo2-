@@ -1,6 +1,7 @@
 package reserva;
 
 import catalogo.EntidadCatalogo;
+import notificacion.TipoEstado;
 
 public class SolicitudPendiente extends EstadoReserva {
 
@@ -36,6 +37,11 @@ public class SolicitudPendiente extends EstadoReserva {
     @Override
     public void cancelar(Reserva reserva){
         reserva.setEstado(new Cancelada());
+    }
+
+    @Override
+    public TipoEstado getTipo(){
+        return TipoEstado.solicitudPendiente;
     }
 }
 

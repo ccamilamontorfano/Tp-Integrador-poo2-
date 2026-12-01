@@ -1,5 +1,7 @@
 package reserva;
 
+import notificacion.TipoEstado;
+
 public class EnCheckIn extends EstadoReserva {
 
     public EnCheckIn(){}
@@ -15,5 +17,10 @@ public class EnCheckIn extends EstadoReserva {
         reserva.devolverCuposAItems();
         reserva.setVoucher(new VoucherDeCredito(montoReembolso));
         reserva.setEstado(new Cancelada());
+    }
+
+    @Override
+    public TipoEstado getTipo(){
+        return TipoEstado.enCheckIn;
     }
 }

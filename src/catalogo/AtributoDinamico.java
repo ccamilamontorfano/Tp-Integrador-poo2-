@@ -6,7 +6,7 @@ public class AtributoDinamico {
     private TipoValor tipo;
     private Object valor;
 
-    public AtributoDinamico(String nombre, boolean obligatorio, TipoValor tipo){
+    public AtributoDinamico(String nombre, boolean obligatorio, TipoValor tipo ){
         this.nombre=nombre;
         this.obligatorio=obligatorio;
         this.tipo=tipo;
@@ -28,7 +28,7 @@ public class AtributoDinamico {
         this.valor=valor;
     }
 
-    public boolean validar(){
+    public boolean esValido(){
         if(obligatorio && valor==null){
             return false;
         }

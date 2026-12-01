@@ -71,24 +71,24 @@ public class ServicioIndividualTest {
 
     @Test
     public void unServicioConAtributoValidoEsValido() {
-        when(atributo.validar()).thenReturn(true);
+        when(atributo.esValido()).thenReturn(true);
 
         servicio.agregarAtributo(atributo);
 
         assertTrue(servicio.esServicioValido());
 
-        verify(atributo).validar();
+        verify(atributo).esValido();
     }
 
     @Test
     public void unServicioConAtributoInvalidoNoEsValido() {
-        when(atributo.validar()).thenReturn(false);
+        when(atributo.esValido()).thenReturn(false);
 
         servicio.agregarAtributo(atributo);
 
         assertFalse(servicio.esServicioValido());
 
-        verify(atributo).validar();
+        verify(atributo).esValido();
     }
 
     @Test
@@ -182,5 +182,21 @@ public class ServicioIndividualTest {
         servicio.devolverCupo(inicio, fin, 15);
         // VERIFY
         assertTrue(servicio.tieneCupo(inicio, fin, 20));
+    }
+
+    @Test
+    public void sinDescuentoPromocionalElPrecioFinalEsIgualAlPrecioBase(){
+        assertEquals(10000f,servicio.getPrecioFinal());
+    }
+
+    @Test
+    public void elServicioTieneSuCategoriaYNoLasOtras(){
+        assertTrue(servicio.tieneCategoria(new Categoria("alojamiento")));
+        assertFalse(servicio.tieneCategoria(new Categoria("vuelo")));
+    }
+
+    @Test
+    public void unServicioIndividualSeDevuelveASiMismoComoServicio(){
+        assertEquals(java.util.List.of(servicio),servicio.getServicios());
     }
 }

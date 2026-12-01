@@ -26,5 +26,13 @@ public class CategoriaTest {
 
         assertEquals("", categoria.getNombre());
     }
+
+    @Test
+    public void dosCategoriasConElMismoNombreSonIguales(){
+        assertEquals(new Categoria("Alojamiento"),new Categoria(("Alojamiento")));
+        assertEquals(new Categoria("Alojamiento").hashCode(),new Categoria("Alojamiento").hashCode());
+    }
+
+
 }
 

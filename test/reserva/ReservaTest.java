@@ -23,13 +23,14 @@ public class ReservaTest {
     private LocalDate fin;
     private EstadoReserva estado;
     private EntidadCatalogo item;
-    private List<EntidadCatalogo> items;
+    public List<EntidadCatalogo> items;
     private EntidadCatalogo itemA;
     private EntidadCatalogo itemB;
     private MetodoTraslado traslado;
     private Direccion direccion;
     private ObserverReserva observer;
     private ObserverReserva otroObserver;
+    private EstadoReserva confirmada;
 
     // SETUP
     @BeforeEach
@@ -50,6 +51,7 @@ public class ReservaTest {
         otroObserver = mock(ObserverReserva.class);
         reserva.agregarObserver(observer);
         reserva.agregarObserver(otroObserver);
+        confirmada = new Confirmada();
     }
 
 
@@ -230,18 +232,18 @@ public class ReservaTest {
     @Test
     public void alCambiarDeEstadoSeLeAvisaAlObserver(){
         // EXERCISE
-        reserva.setEstado(new Confirmada());
+        reserva.setEstado(confirmada);
         // VERIFY
-        verify(observer).cambioEstado(reserva);
+        verify(observer).cambioEstado(reserva,estado,confirmada);
     }
 
     @Test
     public void alCambiarDeEstadoSeLeAvisaATodosLosObserverQueHayan(){
         // EXERCISE
-        reserva.setEstado(new Confirmada());
+        reserva.setEstado(confirmada);
         // VERIFY
-        verify(observer).cambioEstado(reserva);
-        verify(otroObserver).cambioEstado(reserva);
+        verify(observer).cambioEstado(reserva,estado,confirmada);
+        verify(otroObserver).cambioEstado(reserva,estado,confirmada);
     }
 
     @Test
@@ -249,9 +251,9 @@ public class ReservaTest {
         // SETUP
         reserva.eliminarObserver(observer);
         // EXERCISE
-        reserva.setEstado(new Confirmada());
+        reserva.setEstado(confirmada);
         // VERIFY
-        verify(observer, never()).cambioEstado(reserva);
+        verify(observer, never()).cambioEstado(any(),any(),any());
     }
 
     @Test
@@ -263,5 +265,12 @@ public class ReservaTest {
         assertEquals(LocalDate.now(), reserva.getComprobanteFiscal().getFechaEmision());
         assertEquals(reserva, reserva.getVoucherFactura().getReserva());
         assertEquals(LocalDate.now(), reserva.getVoucherFactura().getFechaEmision());
+    }
+
+    @Test
+    public void alCambiarElMetodoDeTrasladoSeLeIndicaQueReserveLugar(){
+        MetodoTraslado nuevoTraslado = mock(MetodoTraslado.class);
+        reserva.setMetodoTraslado(nuevoTraslado);
+        verify(nuevoTraslado).reservarLugar();
     }
 }

@@ -15,7 +15,7 @@ import java.util.List;
 public class Reserva {
     private float costoGestion;
     private EstadoReserva estado;
-    private EstadoReserva antiguoEstado;
+    private EstadoReserva estadoAnterior;
     private List<EntidadCatalogo> items = new ArrayList<>();
     private VoucherDeCredito voucherCredito;
     private int cantPasajeros;
@@ -40,13 +40,17 @@ public class Reserva {
     }
 
     public void setEstado(EstadoReserva nuevoEstado){
-        antiguoEstado = estado;
+        EstadoReserva estadoAnterior = estado;
         estado = nuevoEstado;
-        this.notificarCambio();
+        this.notificarCambio(estadoAnterior,nuevoEstado);
     }
 
     public EstadoReserva getEstado() {
         return estado;
+    }
+
+    public EstadoReserva getEstadoAnterior(){
+        return estadoAnterior;
     }
 
     public List<EntidadCatalogo> getItems(){
@@ -115,9 +119,7 @@ public class Reserva {
 
     public void setMetodoTraslado(MetodoTraslado nuevoTraslado){
         metodoTraslado = nuevoTraslado;
-        if(nuevoTraslado instanceof PuntoDeEncuentro){
-            ((PuntoDeEncuentro) nuevoTraslado).descontarGuia();
-        }
+        nuevoTraslado.reservarLugar();
     }
 
     public LocalDate getFechaInicio(){
@@ -140,9 +142,9 @@ public class Reserva {
         observers.remove(observer);
     }
 
-    public void notificarCambio(){
+    public void notificarCambio(EstadoReserva anterior,EstadoReserva nuevo){
         for(ObserverReserva observer : observers){
-            observer.cambioEstado(this);
+            observer.cambioEstado(this,anterior,nuevo);
         }
     }
 

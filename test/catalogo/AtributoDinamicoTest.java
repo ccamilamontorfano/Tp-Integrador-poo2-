@@ -31,18 +31,18 @@ public class AtributoDinamicoTest {
         atributo.setValor(20);
 
         when(tipo.esValido(20)).thenReturn(true);
-        assertTrue(atributo.validar());
+        assertTrue(atributo.esValido());
     }
 
     @Test
     public void unAtributoObligatorioSinValorNoEsValido() {
-        assertFalse(atributo.validar());
+        assertFalse(atributo.esValido());
         verify(tipo, never()).esValido(any());
     }
 
     @Test
     public void unAtributoOpcionalSinValorEsValido() {
-        assertTrue(opcional.validar());
+        assertTrue(opcional.esValido());
         verify(tipo, never()).esValido(any());
     }
 
@@ -51,7 +51,7 @@ public class AtributoDinamicoTest {
         atributo.setValor(20);
 
         when(tipo.esValido(20)).thenReturn(true);
-        assertTrue(atributo.validar());
+        assertTrue(atributo.esValido());
         verify(tipo).esValido(20);
     }
 
@@ -60,7 +60,7 @@ public class AtributoDinamicoTest {
         atributo.setValor("texto");
 
         when(tipo.esValido("texto")).thenReturn(false);
-        assertFalse(atributo.validar());
+        assertFalse(atributo.esValido());
         verify(tipo).esValido("texto");
     }
 
@@ -69,7 +69,7 @@ public class AtributoDinamicoTest {
             opcional.setValor("texto");
 
             when(tipo.esValido("texto")).thenReturn(false);
-            assertFalse(opcional.validar());
+            assertFalse(opcional.esValido());
     }
 }
 

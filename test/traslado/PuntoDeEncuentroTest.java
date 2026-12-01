@@ -1,8 +1,11 @@
 package traslado;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.mock;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import reserva.Reserva;
 
 import java.time.LocalDate;
 
@@ -12,62 +15,36 @@ public class PuntoDeEncuentroTest {
 
     @BeforeEach
     public void setUp() {
-        punto = new PuntoDeEncuentro(LocalDate.now());
+        punto = new PuntoDeEncuentro();
     }
 
     @Test
     public void testCalcularCosto() {
-        assertEquals(0f, punto.calcularCosto(null));
+        assertEquals(0f, punto.calcularCosto(mock(Reserva.class)));
     }
 
     @Test
-    public void testHayCupoCuandoEsHoy() {
+    public void siempreHayGuiasAlPrincipio() {
         assertTrue(punto.hayCupo());
     }
 
     @Test
-    public void testNoHayCupoCuandoNoEsHoy() {
-        PuntoDeEncuentro otroPunto =
-                new PuntoDeEncuentro(LocalDate.now().plusDays(1));
-
-        assertFalse(otroPunto.hayCupo());
-    }
-
-    @Test
-    public void testNoHayCupoCuandoSeAgotanLosGuias() {
-        for (int i = 0; i < 10; i++) {
-            punto.descontarGuia();
+    public void reservarLugarDescuentaUnGuia() {
+        for(int i =0; i < 9; i++){
+            punto.reservarLugar();
         }
-
-        assertFalse(punto.hayCupo());
-    }
-
-    @Test
-    public void testDescontarGuia() {
-        punto.descontarGuia();
-
         assertTrue(punto.hayCupo());
-    }
-
-    @Test
-    public void testCambioDeDia() {
-        punto.cambioDeDia();
-
+        punto.reservarLugar();
         assertFalse(punto.hayCupo());
     }
 
     @Test
-    public void testHayDisponibilidad() {
-        assertTrue(punto.hayDisponibilidad());
-    }
-
-    @Test
-    public void testNoHayDisponibilidad() {
+    public void descontarUnGuiaNoHaceNadaCuandoNoHayCupo() {
         for (int i = 0; i < 10; i++) {
             punto.descontarGuia();
         }
-
-        assertFalse(punto.hayDisponibilidad());
+        punto.descontarGuia();;
+        assertFalse(punto.hayCupo());
     }
 }
 

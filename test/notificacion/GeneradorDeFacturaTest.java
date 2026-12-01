@@ -2,8 +2,14 @@ package notificacion;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import reserva.Cancelada;
+import reserva.EnCurso;
 import reserva.Reserva;
 import reserva.Finalizada;
+
+import java.time.LocalDate;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.mockito.Mockito.*;
 
 class GeneradorDeFacturaTest {
@@ -20,22 +26,22 @@ class GeneradorDeFacturaTest {
 
     @Test
     public void siLaReservaQuedaFinalizadaSeGeneranLosComprobantes(){
-        // SETUP
-        when(reserva.getEstado()).thenReturn(new Finalizada());
         // EXERCISE
-        generador.cambioEstado(reserva);
+        generador.cambioEstado(reserva,new EnCurso(),new Finalizada());
         // VERIFY
-        verify(reserva).generarComprobantes();
+        assertEquals(reserva,generador.getComprobante(reserva).getReserva());
+        assertEquals(LocalDate.now(),generador.getComprobante(reserva).getFechaEmision());
+        assertEquals(reserva,generador.getVoucher(reserva).getReserva());
+        assertEquals(LocalDate.now(),generador.getVoucher(reserva).getFechaEmision());
     }
 
     @Test
     public void siLaReservaQuedaEnOtroEstadoNoSeGeneranLosComprobantes(){
-        // SETUP
-        when(reserva.getEstado()).thenReturn(new Cancelada());
         // EXERCISE
-        generador.cambioEstado(reserva);
+        generador.cambioEstado(reserva,new EnCurso(),new Cancelada());
         // VERIFY
-        verify(reserva, never()).generarComprobantes();
+        assertNull(generador.getComprobante(reserva));
+        assertNull(generador.getVoucher(reserva));
     }
 
 }

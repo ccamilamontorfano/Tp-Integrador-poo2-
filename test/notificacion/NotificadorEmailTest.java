@@ -22,41 +22,34 @@ public class NotificadorEmailTest {
 
     @Test
     public void siLaReservaEstaConfirmadaSeLeMandaUnEmailAlCliente(){
-        // SETUP
-        when(reserva.getEstado()).thenReturn(new Confirmada());
         // EXERCISE
-        notificador.cambioEstado(reserva);
+        notificador.cambioEstado(reserva, new SolicitudPendiente(), new Confirmada());
         // VERIFY
         verify(mailSender).enviarMail(eq("cliente@email.com"), any(), any(), any());
     }
 
     @Test
     public void siLaReservaEstaEnCursoSeLeMandaUnEmailAlCliente(){
-        // SETUP
-        when(reserva.getEstado()).thenReturn(new EnCurso());
         // EXERCISE
-        notificador.cambioEstado(reserva);
+        notificador.cambioEstado(reserva, new EnCheckIn(), new EnCurso());
         // VERIFY
         verify(mailSender).enviarMail(eq("cliente@email.com"), any(), any(), any());
     }
 
     @Test
     public void siLaReservaEstaFinalizadaSeLeMandaUnEmailAlCliente(){
-        // SETUP
-        when(reserva.getEstado()).thenReturn(new Finalizada());
         // EXERCISE
-        notificador.cambioEstado(reserva);
+        notificador.cambioEstado(reserva, new EnCurso(),new Finalizada());
         // VERIFY
         verify(mailSender).enviarMail(eq("cliente@email.com"), any(), any(), any());
     }
 
     @Test
     public void siLaReservaEstaEnOtroEstadoNoSeLeMandaUnEmailAlCliente(){
-        // SETUP
-        when(reserva.getEstado()).thenReturn(new Cancelada());
         // EXERCISE
-        notificador.cambioEstado(reserva);
+        notificador.cambioEstado(reserva, new Confirmada(),new Cancelada());
         // VERIFY
         verifyNoInteractions(mailSender);
     }
+
 }
