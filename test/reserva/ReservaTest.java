@@ -257,17 +257,6 @@ public class ReservaTest {
     }
 
     @Test
-    public void laReservaGeneraElComprobanteFiscalYElVoucher(){
-        // EXERCISE
-        reserva.generarComprobantes();
-        // VERIFY
-        assertEquals(reserva, reserva.getComprobanteFiscal().getReserva());
-        assertEquals(LocalDate.now(), reserva.getComprobanteFiscal().getFechaEmision());
-        assertEquals(reserva, reserva.getVoucherFactura().getReserva());
-        assertEquals(LocalDate.now(), reserva.getVoucherFactura().getFechaEmision());
-    }
-
-    @Test
     public void alCambiarElMetodoDeTrasladoSeLeIndicaQueReserveLugar(){
         MetodoTraslado nuevoTraslado = mock(MetodoTraslado.class);
         reserva.setMetodoTraslado(nuevoTraslado);

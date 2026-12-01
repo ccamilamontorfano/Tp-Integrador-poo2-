@@ -25,8 +25,6 @@ public class Reserva {
     private LocalDate fechaFin;
     private List<ObserverReserva> observers = new ArrayList<>();
     private String emailCliente;
-    private ComprobanteFiscal comprobanteFiscal;
-    private Voucher voucher;
 
     public Reserva(float costoGestion, LocalDate fechaInicio, LocalDate fechaFin, int cantPasajeros, MetodoTraslado metodoTraslado, Direccion direccion, String emailCliente){
         this.costoGestion = costoGestion;
@@ -40,7 +38,7 @@ public class Reserva {
     }
 
     public void setEstado(EstadoReserva nuevoEstado){
-        EstadoReserva estadoAnterior = estado;
+        estadoAnterior = estado;
         estado = nuevoEstado;
         this.notificarCambio(estadoAnterior,nuevoEstado);
     }
@@ -152,16 +150,4 @@ public class Reserva {
         return emailCliente;
     }
 
-    public void generarComprobantes(){
-        this.comprobanteFiscal = new ComprobanteFiscal(this);
-        this.voucher= new Voucher(this);
-    }
-
-    public ComprobanteFiscal getComprobanteFiscal() {
-        return comprobanteFiscal;
-    }
-
-    public Voucher getVoucherFactura(){
-        return voucher;
-    }
 }

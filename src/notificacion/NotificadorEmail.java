@@ -3,7 +3,6 @@ package notificacion;
 import reserva.*;
 
 import java.util.EnumSet;
-import java.util.List;
 import java.util.Set;
 
 public class NotificadorEmail implements ObserverReserva {
